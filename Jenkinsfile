@@ -34,9 +34,8 @@ pipeline {
         stage('Build & Tests Maven') {
             steps {
                 dir('POV-JAVA') {
-                    withMaven(maven: 'Maven') {
-                        bat 'mvn -B -ntp clean package'
-                    }
+                    // On utilise le Maven installe sur l'agent (le plugin pipeline-maven n est pas installe)
+                    bat 'mvn -B -ntp clean package'
                 }
             }
             post {
