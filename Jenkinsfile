@@ -82,7 +82,8 @@ pipeline {
                     bat """docker rm -f ${name} >NUL 2>&1 || exit /b 0"""
                     bat """docker run -d --name ${name} --restart unless-stopped -p ${hostPort}:8282 "${env.FULL_IMAGE}" """
                     // Attente du demarrage effectif de Spring Boot avant de valider l etape
-                    bat """powershell -NoProfile -Command "$ok=0; for($i=0;$i -lt 30;$i++){ try { $r=Invoke-WebRequest 'http://localhost:${hostPort}/' -UseBasicParsing -TimeoutSec 2; if($r.StatusCode -eq 200){ $ok=1; break } } catch {} ; Start-Sleep 2 }; if($ok -eq 0){ exit 1 }" """
+                    // Le \ avant $ evite l interpolation Groovy des variables PowerShell
+                    bat """powershell -NoProfile -Command "\$ok=0; for(\$i=0;\$i -lt 30;\$i++){ try { \$r=Invoke-WebRequest 'http://localhost:${hostPort}/' -UseBasicParsing -TimeoutSec 2; if(\$r.StatusCode -eq 200){ \$ok=1; break } } catch {} ; Start-Sleep 2 }; if(\$ok -eq 0){ exit 1 }" """
                     echo "Application disponible sur http://localhost:${hostPort}"
                 }
             }
