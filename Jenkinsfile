@@ -52,7 +52,7 @@ pipeline {
                     if (!fileExists(env.DOCKER_CONFIG)) {
                         bat """mkdir "${env.DOCKER_CONFIG}" "${env.DOCKER_TMPDIR}" """
                     }
-                    bat 'docker version --format "Docker {{.Server.Version}} ({{.Server.OSType}})"'
+                    bat 'docker version --format "Docker {{.Server.Version}}"'
                     dir('POV-JAVA') {
                         bat """docker build -t "${env.FULL_IMAGE}" --label git.commit=${env.GIT_COMMIT} ."""
                     }
